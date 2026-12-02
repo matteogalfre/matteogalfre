@@ -1,12 +1,12 @@
 // Generates the profile banner, in a light and a dark variant (assets/banner-*.svg).
 // A git graph of my side projects, in the order they came: each one branches off, gets a few
-// commits and merges back with its latest version. The last one is still in progress: its head blinks.
+// commits and merges back with its latest version. A branch without merge is still in progress: its head blinks.
 // Run: node scripts/banner.mjs
 import { writeFileSync, mkdirSync } from 'node:fs';
 
 const THEMES = {
-  light: { ink: '#1f2328', muted: '#59636e', rail: '#8c959f', bg: '#ffffff', tag: '#f6f8fa', tagLine: '#d1d9e0', c: ['#1a7f37', '#0969da', '#8250df'] },
-  dark: { ink: '#e6edf3', muted: '#9198a1', rail: '#6e7681', bg: '#0d1117', tag: '#161b22', tagLine: '#30363d', c: ['#3fb950', '#58a6ff', '#bc8cff'] },
+  light: { ink: '#1f2328', muted: '#59636e', rail: '#8c959f', bg: '#ffffff', tag: '#f6f8fa', tagLine: '#d1d9e0', c: ['#1a7f37', '#0969da', '#8250df', '#bc4c00'] },
+  dark: { ink: '#e6edf3', muted: '#9198a1', rail: '#6e7681', bg: '#0d1117', tag: '#161b22', tagLine: '#30363d', c: ['#3fb950', '#58a6ff', '#bc8cff', '#f0883e'] },
 };
 const SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
 const MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
@@ -15,9 +15,10 @@ const MAIN_Y = 160;
 const UP_Y = 96;
 // from: where the branch leaves main, commits: along the branch, merge: back on main (null = still open).
 const BRANCHES = [
-  { name: 'pixelguard', from: 56, commits: [92, 124], merge: 162, tag: 'v0.3', t: 0.3 },
-  { name: 'spotwave', from: 176, commits: [212, 244], merge: 282, tag: 'v1.4', t: 1.1 },
-  { name: 'patrimo', from: 296, commits: [332, 364], head: 396, merge: null, t: 1.9 },
+  { name: 'spotwave', from: 46, commits: [82, 104], merge: 136, tag: 'v1.4', t: 0.3 },
+  { name: 'patrimo', from: 146, commits: [182, 204], merge: 236, tag: 'v1.2', t: 1.0 },
+  { name: 'pixelguard', from: 246, commits: [282, 304], merge: 336, tag: 'v0.7', t: 1.7 },
+  { name: 'pixelscan', from: 346, commits: [382, 404], merge: 436, tag: 'v0.5', t: 2.4 },
 ];
 
 function branchPath(b) {
@@ -49,7 +50,7 @@ function svg(t) {
     return parts.join('\n');
   }).join('\n');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" width="880" height="240" role="img" aria-label="A git graph of side projects: PixelGuard v0.3, SpotWave v1.4, and Patrimo in progress.">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" width="880" height="240" role="img" aria-label="A git graph of side projects: SpotWave v1.4, Patrimo v1.2, PixelGuard v0.7 and PixelScan v0.5.">
 <style>
 .draw{stroke-dasharray:420;animation:draw .9s ease-out both}
 @keyframes draw{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
@@ -59,8 +60,8 @@ function svg(t) {
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 @media (prefers-reduced-motion: reduce){.draw,.pop,.pulse{animation:none}}
 </style>
-<path class="draw" style="animation-delay:0s" d="M28 ${MAIN_Y} H430" fill="none" stroke="${t.rail}" stroke-width="3" stroke-linecap="round"/>
-<path d="M440 ${MAIN_Y} H468" fill="none" stroke="${t.rail}" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
+<path class="draw" style="animation-delay:0s" d="M28 ${MAIN_Y} H448" fill="none" stroke="${t.rail}" stroke-width="3" stroke-linecap="round"/>
+<path d="M458 ${MAIN_Y} H486" fill="none" stroke="${t.rail}" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
 <text class="pop" style="animation-delay:.2s" x="28" y="${MAIN_Y + 30}" font-family="${MONO}" font-size="12" fill="${t.muted}">main</text>
 ${dot(28, MAIN_Y, t.rail, 0)}
 ${branches}
